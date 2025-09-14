@@ -7,21 +7,22 @@ const navbarDropdownVariants = {
   hidden: {
     opacity: 0,
     y: -20,
-    transition: { duration: 0.3 },
+    transition: { duration: 0.4, ease: [0.4, 0, 0.2, 1] },
   },
   visible: {
     opacity: 1,
     y: 0,
     transition: {
-      duration: 0.4,
-      staggerChildren: 0.05,
+      duration: 0.6,
+      ease: [0.4, 0, 0.2, 1],
+      staggerChildren: 0.08,
     },
   },
 };
 
 const navbarDropdownSectionVariants = {
-  hidden: { opacity: 0, y: -15 },
-  visible: { opacity: 1, y: 0 },
+  hidden: { opacity: 0, y: -15, transition: { duration: 0.35, ease: [0.4, 0, 0.2, 1] } },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.45, ease: [0.4, 0, 0.2, 1] } },
 };
 
 // Desktop Navbar component
@@ -160,35 +161,48 @@ const DesktopNavbar = ({ isMobileMenuOpen, setMobileMenuOpen, toggleCart }) => {
 
               <motion.div variants={navbarDropdownSectionVariants} className="navbar-divider" />
 
-              <motion.div variants={navbarDropdownSectionVariants} className="navbar-dropdown-links">
-                <div className="navbar-links">
+              <motion.div
+                className="navbar-dropdown-links"
+                initial="hidden"
+                animate="visible"
+                exit="hidden"
+                variants={{
+                  hidden: {},
+                  visible: {
+                    transition: {
+                      staggerChildren: 0.05,
+                    },
+                  },
+                }}
+              >
+                <motion.div variants={navbarDropdownSectionVariants} className="navbar-links">
                   <h1 className="navbar-link-header">Style</h1>
                   <a href="#">Sanrio</a>
                   <a href="#">Kawaii</a>
                   <a href="#">Food</a>
                   <a href="#">Beach</a>
                   <a href="#">Y2k</a>
-                </div>
-                <div className="navbar-links">
+                </motion.div>
+                <motion.div variants={navbarDropdownSectionVariants} className="navbar-links">
                   <h1 className="navbar-link-header">Type</h1>
                   <a href="#">Clear</a>
                   <a href="#">Partially Clear</a>
                   <a href="#">Full Charm</a>
                   <a href="#">Flat Resin</a>
-                </div>
-                <div className="navbar-links">
+                </motion.div>
+                <motion.div variants={navbarDropdownSectionVariants} className="navbar-links">
                   <h1 className="navbar-link-header">Holidays</h1>
                   <a href="#">Halloween</a>
                   <a href="#">Christmas</a>
                   <a href="#">Valenties</a>
                   <a href="#">Easter</a>
-                </div>
-                <div className="navbar-links">
+                </motion.div>
+                <motion.div variants={navbarDropdownSectionVariants} className="navbar-links">
                   <h1 className="navbar-link-header">Other</h1>
                   <a href="#">Build Your Own Case</a>
                   <a href="#">FAQ</a>
                   <a href="#">Repairs</a>
-                </div>
+                </motion.div>
               </motion.div>
             </div>
           </motion.div>
