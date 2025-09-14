@@ -1,0 +1,140 @@
+/* Cart overlay and container styles */
+.cart-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.2);
+  z-index: 1050;
+}
+
+.cart-container {
+  position: fixed;
+  right: 0;
+  top: 0;
+  width: 380px;
+  height: 100%;
+  background: #fff;
+  box-shadow: -2px 0 8px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  z-index: 1100;
+  border-radius: 20px 0px 0px 20px;
+}
+
+.cart-body {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.cart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+}
+
+.cart-close-icon {
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+}
+
+.cart-divider {
+  height: 1px;
+  background: #eee;
+}
+
+.cart-items {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+}
+
+.cart-item {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.cart-product-image {
+  width: 64px;
+  height: 64px;
+  border-radius: 10px;
+  background: #f4d7eb;
+  object-fit: cover;
+}
+
+.cart-product-details {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cart-product-name {
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.cart-product-price {
+  font-weight: bold;
+  color: #f985af;
+}
+
+.cart-remove-btn {
+  width: 20px;
+  height: 20px;
+  margin-top: 6px;
+  cursor: pointer;
+}
+
+.cart-quantity-controls {
+  display: flex;
+  align-items: center;
+  border: 1px solid #ddd;
+  border-radius: 50px;
+  overflow: hidden;
+  width: fit-content;
+}
+
+.cart-quantity-btn {
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: black;
+  color: white;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background 0.2s;
+}
+
+.cart-quantity-btn:hover {
+  background: #333;
+}
+
+.cart-disabled,
+.cart-quantity-btn:disabled {
+  background: #e5e5e5;
+  color: #999;
+  cursor: not-allowed;
+}
+
+.cart-quantity-value {
+  padding: 0 10px;
+  font-size: 14px;
+}
+
+.cart-footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.cart-total-price {
+  color: #f985af;
+}
